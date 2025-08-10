@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>处理结果</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>{{ message }}</h1>
+
+    {% if errors and errors|length %}
+      <div class="errors">
+        <h3>错误</h3>
+        <ul>
+          {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if notes and notes|length %}
+      <div class="notes">
+        <h3>备注</h3>
+        <ul>
+          {% for n in notes %}<li>{{ n }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <h3>下载</h3>
+    <ul>
+      {% for label, path in downloads %}
+        <li><a href="/{{ path }}" target="_blank" download>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <p><a href="/">返回</a></p>
+  </div>
+</body>
+</html>

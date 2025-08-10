@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文档整合与格式化工具</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>文档整合与格式化工具</h1>
+    <form action="/process" method="post" enctype="multipart/form-data">
+      <fieldset>
+        <legend>输入</legend>
+        <label for="urls">输入链接（每行一个）：</label>
+        <textarea id="urls" name="urls" rows="5" placeholder="https://example.com/article-1\nhttps://example.com/article-2"></textarea>
+
+        <label for="files">上传文档（Word .docx、PDF .pdf，可多选）：</label>
+        <input id="files" name="files" type="file" multiple accept=".docx,.pdf" />
+      </fieldset>
+
+      <fieldset>
+        <legend>工具选择</legend>
+        <label><input type="radio" name="use_ai" value="only_extract" checked /> 仅识别</label>
+        <label><input type="radio" name="use_ai" value="use_ai" /> 使用 AI 整合</label>
+
+        <div id="ai-settings" class="hidden">
+          <label for="provider">选择提供方：</label>
+          <select id="provider" name="provider">
+            <option value="openai_compat">OpenAI 兼容（OpenAI/DeepSeek/通义千问/豆包等）</option>
+            <option value="gemini">Gemini</option>
+            <option value="custom_openai">自定义（OpenAI 兼容）</option>
+          </select>
+
+          <div id="openai-compat">
+            <label>Base URL（例如 OpenAI: https://api.openai.com/v1；DeepSeek: https://api.deepseek.com）</label>
+            <input type="text" name="openai_base_url" placeholder="https://api.openai.com/v1" />
+
+            <label>Model（例如 gpt-4o-mini / deepseek-chat / qwen2.5 等）</label>
+            <input type="text" name="openai_model" placeholder="gpt-4o-mini" />
+
+            <label>API Key</label>
+            <input type="password" name="openai_api_key" placeholder="sk-..." />
+          </div>
+
+          <div id="gemini" class="hidden">
+            <label>Gemini API Key</label>
+            <input type="password" name="gemini_api_key" placeholder="AIza..." />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>输出设置</legend>
+        <label><input type="checkbox" name="outputs" value="word" checked /> Word（默认）</label>
+        <label><input type="checkbox" name="outputs" value="pdf" /> PDF</label>
+        <label><input type="checkbox" name="outputs" value="markdown" /> Markdown</label>
+      </fieldset>
+
+      <button type="submit">开始处理</button>
+    </form>
+  </div>
+
+  <script>
+    const aiRadios = document.querySelectorAll('input[name="use_ai"]').forEach(r => {
+      r.addEventListener('change', updateAI);
+    });
+    const providerSelect = document.getElementById('provider');
+    providerSelect.addEventListener('change', updateProvider);
+
+    function updateAI() {
+      const useAI = document.querySelector('input[name="use_ai"]:checked').value === 'use_ai';
+      document.getElementById('ai-settings').classList.toggle('hidden', !useAI);
+    }
+
+    function updateProvider() {
+      const provider = providerSelect.value;
+      document.getElementById('openai-compat').classList.add('hidden');
+      document.getElementById('gemini').classList.add('hidden');
+      if (provider === 'gemini') {
+        document.getElementById('gemini').classList.remove('hidden');
+      } else {
+        document.getElementById('openai-compat').classList.remove('hidden');
+      }
+    }
+
+    updateAI();
+    updateProvider();
+  </script>
+</body>
+</html>

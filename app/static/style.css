@@ -1,0 +1,11 @@
+.container{max-width:920px;margin:32px auto;padding:0 16px;font-family:system-ui,Segoe UI,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+form{display:flex;flex-direction:column;gap:16px}
+fieldset{border:1px solid #ddd;padding:16px;border-radius:8px}
+legend{padding:0 8px;color:#333}
+label{display:block;margin:8px 0 6px}
+input[type=text],input[type=password],textarea,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px}
+button{padding:10px 16px;border:0;background:#2d6cdf;color:#fff;border-radius:6px;cursor:pointer}
+button:hover{background:#1f55b6}
+.hidden{display:none}
+.errors{background:#ffecec;border:1px solid #ffb3b3;padding:8px 12px;border-radius:6px}
+.notes{background:#f3f7ff;border:1px solid #c8d7ff;padding:8px 12px;border-radius:6px}
